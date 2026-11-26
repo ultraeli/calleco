@@ -1,0 +1,775 @@
+:root {
+    --green-950: #174627;
+    --green-900: #113a1f;
+    --green-800: #174627;
+    --green-700: #174627;
+    --cream: #f9f2d8;
+    --orange: #cf711e;
+    --ink: #28643c;
+    --line: rgba(228, 239, 231, 0.25);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Montserrat, "Segoe UI", Arial, sans-serif;
+    color: var(--ink);
+    background: var(--green-900);
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.container {
+    width: min(1120px, calc(100% - 48px));
+    margin-inline: auto;
+}
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    border-radius: 999px;
+    padding: 0 20px;
+    font-weight: 700;
+}
+
+
+.hero {
+    background: var(--green-900);
+    color: #f9f2d8;
+    overflow: hidden;
+}
+
+.hero-grid {
+    min-height: 610px;
+    display: grid;
+    grid-template-columns: 46% 54%;
+    align-items: center;
+}
+
+.branch-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 999px;
+    padding: 8px 14px;
+    margin: 0 0 24px;
+    color: #d0e1da;
+    font-size: 13px;
+}
+
+.hero h1 {
+    margin: 0;
+    font-size: clamp(48px, 5.4vw, 72px);
+    line-height: 0.92;
+    letter-spacing: -3.5px;
+}
+
+.hero h1 em {
+    color: var(--orange);
+    line-height: 1.1;
+    font-style: normal;
+}
+
+.hero-lead {
+    max-width: 520px;
+    margin: 34px 0 28px;
+    color: var(--cream);
+    font-size: 17px;
+    line-height: 1.55;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.button-light {
+    background: white;
+    color: var(--ink);
+}
+
+.button-outline {
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: white;
+}
+
+.hero-visual {
+    height: 610px;
+    position: relative;
+}
+
+.hero-placeholder {
+    position: absolute;
+    left: 58px;
+    top: 92px;
+    width: 210px;
+    height: 430px;
+    border-radius: 8px 8px 0 0;
+    object-fit: cover;
+}
+
+.image-placeholder {
+    display: grid;
+    place-content: center;
+    text-align: center;
+    color: rgba(8, 45, 40, 0.58);
+    background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0)),
+        repeating-linear-gradient(45deg, #c9d5c6 0, #c9d5c6 16px, #dae4d7 16px, #dae4d7 32px);
+}
+
+.image-placeholder span {
+    font-weight: 800;
+}
+
+.image-placeholder small {
+    margin-top: 4px;
+    font-size: 12px;
+}
+
+.circle-copy {
+    position: absolute;
+    right: -50px;
+    top: 92px;
+    width: 390px;
+    height: 430px;
+    border-radius: 0 220px 220px 0;
+    background: #f9f2d8;
+    color: var(--ink);
+    padding: 180px 42px 30px 50px;
+}
+
+.circle-copy h2 {
+    margin: 0 0 10px;
+    font-size: 22px;
+    line-height: 1.15;
+}
+
+.circle-copy p {
+    margin: 0;
+    color: #557066;
+    line-height: 1.5;
+}
+
+.profit-card {
+    position: absolute;
+    left: 35px;
+    bottom: 72px;
+    width: 142px;
+    padding: 16px 14px 12px;
+    border-radius: 16px;
+    border:#113a1f 1px solid;
+    background-color: #f9f2d8;
+    color: var(--ink);
+    box-shadow: 0 18px 34px rgba(2, 28, 24, 0.22);
+}
+
+.profit-card small,
+.profit-card strong,
+.profit-card span {
+    display: block;
+}
+
+.profit-card small {
+    color: #5a756d;
+    font-size: 8px;
+    font-weight: 800;
+}
+
+.profit-card strong {
+    margin: 5px 0 2px;
+    font-size: 19px;
+}
+
+.profit-card span {
+    color: #2c7664;
+    font-size: 9px;
+}
+
+.dashboard-preview {
+    background: var(--green-900);
+    padding: 0 0 36px;
+}
+
+.preview-panel {
+    border: 1px solid rgba(182, 215, 199, 0.22);
+    border-radius: 24px;
+    padding: 28px;
+    background: rgba(255, 255, 255, 0.025);
+}
+
+.preview-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+}
+
+.eyebrow {
+    color: var(--orange);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+}
+
+.preview-heading h2 {
+    margin: 8px 0 22px;
+    color: white;
+    font-size: 34px;
+}
+
+.range-chip {
+    margin-bottom: 22px;
+    border-radius: 999px;
+    background: white;
+    color: var(--ink);
+    padding: 8px 14px;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.metric-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.metric-card {
+    min-height: 100px;
+    border-radius: 14px;
+    background: white;
+    padding: 18px;
+}
+
+.metric-card p,
+.metric-card strong,
+.metric-card small {
+    display: block;
+}
+
+.metric-card p {
+    margin: 0 0 8px;
+    color: #476b62;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+}
+
+.metric-card strong {
+    font-size: 24px;
+}
+
+.metric-card small {
+    margin-top: 6px;
+    color: #287361;
+    font-size: 9px;
+}
+
+.sample-note {
+    margin: 10px 0 0;
+    color: #00f895;
+    font-size: 10px;
+}
+
+.features-section {
+    background: var(--green-900);
+    color: white;
+    padding: 72px 0 92px;
+}
+
+.features-section > .container > h2,
+.how-copy h2,
+.profit-grid h2 {
+    margin: 10px 0 34px;
+    font-size: clamp(38px, 5vw, 58px);
+    line-height: 0.98;
+    letter-spacing: -2px;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.feature-card {
+    min-height: 220px;
+    border: 1px solid rgba(195, 221, 208, 0.22);
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.025);
+    padding: 24px;
+}
+
+.feature-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: white;
+    color: var(--ink);
+    font-weight: 800;
+}
+
+.feature-card h3 {
+    margin: 22px 0 10px;
+    font-size: 20px;
+}
+
+.feature-card p {
+    min-height: 72px;
+    margin: 0;
+    color: #acd0c2;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+.feature-card a {
+    display: inline-flex;
+    gap: 6px;
+    margin-top: 14px;
+    color: #f3b274;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.profit-section {
+    background: #f9f2d8;
+    padding: 92px 0;
+}
+
+.profit-grid {
+    display: grid;
+    grid-template-columns: 42% 58%;
+    gap: 72px;
+    align-items: center;
+}
+
+.profit-grid h2 {
+    color: #092f29;
+}
+
+.profit-copy {
+    max-width: 440px;
+    color: #4e6a61;
+    line-height: 1.7;
+}
+
+.profit-metrics {
+    display: flex;
+    gap: 48px;
+    margin-top: 34px;
+}
+
+.profit-metrics small,
+.profit-metrics strong {
+    display: block;
+}
+
+.profit-metrics small {
+    margin-bottom: 5px;
+    color: #547267;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.profit-metrics strong {
+    font-size: 30px;
+}
+
+.expenses-card {
+    border: 1px solid #edf0e9;
+    border-radius: 26px;
+    background: #fcfaf1;
+    padding: 28px 32px 18px;
+    box-shadow: 0 24px 60px rgba(28, 62, 48, 0.10);
+}
+
+.expenses-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.expenses-heading h3 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.expense-row {
+    min-height: 84px;
+    display: grid;
+    grid-template-columns: 125px 1fr 94px;
+    gap: 16px;
+    align-items: center;
+    border-bottom: 1px solid #edf0e9;
+}
+
+.expense-row:last-child {
+    border-bottom: 0;
+}
+
+.expense-row strong,
+.expense-row small {
+    display: block;
+}
+
+.expense-row small {
+    margin-top: 3px;
+    color: #71877f;
+    font-size: 11px;
+}
+
+.expense-row b {
+    text-align: right;
+    font-size: 13px;
+}
+
+.expense-bar {
+    height: 9px;
+    border-radius: 999px;
+    background: #e8eee8;
+    overflow: hidden;
+}
+
+.expense-bar i {
+    width: var(--width);
+    height: 100%;
+    display: block;
+    border-radius: inherit;
+    background: #27715e;
+}
+
+.how-section {
+
+    color: white;
+    padding: 92px 0;
+}
+
+.how-grid {
+    display: grid;
+    grid-template-columns: 48% 52%;
+    align-items: center;
+}
+
+.counter-placeholder {
+    width: 500px;
+    height: 520px;
+    max-width: 100%;
+    border-radius: 28px;
+    object-fit: cover;
+}
+
+.how-copy {
+    padding-left: 24px;
+}
+
+.how-copy h2 {
+    margin-bottom: 28px;
+}
+
+.how-copy ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.how-copy li {
+    display: grid;
+    grid-template-columns: 58px 1fr;
+    gap: 14px;
+    margin: 22px 0;
+}
+
+.how-copy li > span {
+    width: 48px;
+    height: 48px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: rgba(255, 255, 255, 0.07);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.how-copy h3 {
+    margin: 2px 0 6px;
+    font-size: 20px;
+}
+
+.how-copy li p {
+    max-width: 440px;
+    margin: 0;
+    color: #afd1c4;
+    line-height: 1.55;
+}
+
+.cta-section {
+
+    padding: 28px 0 92px;
+}
+
+.cta-card {
+    min-height: 230px;
+    border-radius: 28px;
+    background: #f8faf6;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 46px 48px;
+    overflow: hidden;
+}
+
+.cta-card h2 {
+    margin: 0 0 12px;
+    font-size: 40px;
+}
+
+.cta-card p {
+    max-width: 590px;
+    margin: 0 0 24px;
+    color: #587269;
+}
+
+.button-dark {
+    background: #175e4d;
+    color: white;
+}
+
+.cta-location {
+    width: 132px;
+    height: 132px;
+    border: 12px solid #e1e9df;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: #e1e9df;
+    font-family: Georgia, serif;
+    font-size: 68px;
+    font-weight: 800;
+    position: relative;
+}
+
+.cta-location::after {
+    content: "";
+    position: absolute;
+    width: 30px;
+    height: 12px;
+    border-radius: 50%;
+    background: #e1e9df;
+    bottom: -32px;
+}
+
+.site-footer {
+
+    color: white;
+    padding: 44px 0 28px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1fr 240px 150px;
+    min-height: 170px;
+}
+
+.footer-brand {
+    margin-bottom: 26px;
+}
+
+.site-footer address {
+    color: #ffffffa6;
+    font-style: normal;
+    line-height: 1.7;
+}
+
+.site-footer a {
+    color: white;
+}
+
+
+
+
+.site-footer h3 {
+    margin: 4px 0 16px;
+    color: #add0c2;
+    font-size: 12px;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+}
+
+.site-footer div > a:not(.site-brand) {
+    display: block;
+    margin: 12px 0;
+    font-size: 14px;
+}
+
+.footer-bottom {
+    min-height: 50px;
+    border-top: 1px solid rgba(255, 255, 255, 0.09);
+    display: flex;
+    align-items: flex-end;
+    color: #9ebbb0;
+    font-size: 11px;
+}
+
+@media (max-width: 900px) {
+    .hero-grid {
+        grid-template-columns: 1fr 42%;
+    }
+
+    .hero-placeholder {
+        left: 10px;
+    }
+
+    .circle-copy {
+        right: -190px;
+    }
+
+    .profit-grid,
+    .how-grid {
+        gap: 30px;
+    }
+
+    .counter-placeholder {
+        height: 460px;
+    }
+
+    .feature-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 680px) {
+    .container {
+        width: min(100% - 32px, 1120px);
+    }
+
+    .hero-grid {
+        display: block;
+        padding: 52px 0 44px;
+    }
+
+    .hero h1 {
+        letter-spacing: -2px;
+    }
+
+    .hero-visual {
+        height: 420px;
+        margin-top: 36px;
+    }
+
+    .hero-placeholder {
+        left: 0;
+        top: 20px;
+        width: 48%;
+        height: 350px;
+    }
+
+    .circle-copy {
+        right: -20px;
+        top: 20px;
+        width: 58%;
+        height: 350px;
+        padding: 164px 24px 24px 42px;
+    }
+
+    .profit-card {
+        left: 10px;
+        bottom: 20px;
+    }
+
+    .preview-heading {
+        display: block;
+    }
+
+    .preview-heading h2 {
+        font-size: 28px;
+    }
+
+    .range-chip {
+        display: inline-block;
+        margin: 0 0 18px;
+    }
+
+    .metric-grid,
+    .feature-grid,
+    .profit-grid,
+    .how-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .features-section {
+        padding: 62px 0;
+    }
+
+    .profit-section,
+    .how-section {
+        padding: 62px 0;
+    }
+
+    .profit-grid {
+        gap: 48px;
+    }
+
+    .expenses-card {
+        padding-inline: 18px;
+    }
+
+    .expense-row {
+        grid-template-columns: 100px 1fr;
+        padding: 10px 0;
+    }
+
+    .expense-row b {
+        grid-column: 2;
+        text-align: left;
+    }
+
+    .counter-placeholder {
+        height: 360px;
+    }
+
+    .how-copy {
+        padding: 44px 0 0;
+    }
+
+    .cta-section {
+        padding-bottom: 62px;
+    }
+
+    .cta-card {
+        padding: 36px 28px;
+    }
+
+    .cta-location {
+        display: none;
+    }
+
+    .cta-card h2 {
+        font-size: 32px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+    }
+
+    .footer-grid > div:first-child {
+        grid-column: 1 / -1;
+    }
+}

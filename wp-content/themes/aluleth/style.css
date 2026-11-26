@@ -1,0 +1,56 @@
+/*
+Theme Name: Aluleth
+Author: Aluleth
+Author URI: https://alulethmarketing.com/
+Description: Aluleth is a fast, lightweight starter theme made for Elementor. Use any Elementor template as your header or footer, even with the free version of Elementor, or keep the built-in header and footer and set them in the Customizer: logo, menu, call-to-action button, sticky or transparent header. Choose a full-width or blank canvas layout for any page. The mobile menu works without jQuery and the theme is keyboard friendly.
+Version: 1.0.2
+Requires at least: 6.5
+Tested up to: 7.1
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: aluleth
+Tags: one-column, custom-logo, custom-menu, custom-colors, featured-images, full-width-template, sticky-post, threaded-comments, translation-ready, editor-style, blog
+
+Aluleth, (C) 2026 Aluleth Corp LLC.
+Aluleth is distributed under the terms of the GNU GPL v2 or later.
+*/
+
+/*
+ * The theme styles live in assets/css/theme.css.
+ * This file only holds the theme header and the base reset.
+ */
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+aluleth-container aluleth-header__inner {
+  backdrop-filter: blur(5px);
+  padding: 14px 0;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  border-bottom: #ffffff7c solid 1px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+html {
+	-webkit-text-size-adjust: 100%;
+	text-size-adjust: 100%;
+}
+
+body {
+	margin: 0;
+}
+
+img,
+svg,
+video,
+iframe {
+	max-width: 100%;
+}
+
+img {
+	height: auto;
+}

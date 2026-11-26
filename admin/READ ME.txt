@@ -1,0 +1,2 @@
+http://localhost/calleco/admin/seed_sales.php?  to generate dummy data
+DELETE FROM sales WHERE is_sample = 1; to delete

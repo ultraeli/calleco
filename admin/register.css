@@ -1,0 +1,96 @@
+:root { 
+    font-family: Montserrat, sans-serif; 
+    color: #172033;
+    background-image: url(callecobg.jpg); 
+    background-size: cover; 
+    background-position: center; 
+}
+body { 
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; 
+    margin: 0; 
+}
+
+.register-card { 
+    width: min(90%, 380px);
+    flex: 0 0 auto;
+    margin: 0 auto;
+    padding: 2.5rem;
+    background: #f9f2d831;
+    backdrop-filter: blur(1px);
+    border-radius: 10px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+    border: 1px solid #f9f2d87e;
+}
+
+h1 {
+    margin: 0 0 .5rem;
+    font-size: 1.8rem;
+    font-weight: 800;
+    color:#f9f2d8;
+    }
+
+.intro { 
+    margin: 0 0 1.8rem;
+    color: #f9f2d8;
+}
+
+.intro2 { 
+    margin: 1rem 0 1.8rem;
+    color: #f9f2d8;
+}
+
+label { 
+    display: block;
+    margin: 1rem 0 .4rem;
+    font-weight: 500;
+    color: #f9f2d8;
+}
+
+input { 
+    box-sizing: border-box; 
+    width: 100%; 
+    padding: .8rem; 
+    border: 1px solid #cbd3df; 
+    border-radius: 6px; 
+    font: inherit; 
+}
+
+input:focus { 
+    border-color: #31774c;
+    outline: 3px solid rgba(53, 106, 230, .18);
+}
+
+button { 
+    width: 100%;
+    margin-top: 1.5rem;
+    padding: .85rem;
+    border: 0;
+    border-radius: 6px;
+    background: #f9f2d8;
+    color: #476b56;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 500;
+}
+
+button:hover { 
+    background: #f9f2d8b0;
+}
+
+.error { 
+    padding: .75rem; 
+    border-radius: 6px; 
+    background: #fff0f0; 
+    color: #b42318; 
+}
+
+a {
+    color: #35b07d;
+}
+
+
+a:hover {
+    color: #b06f35;
+}
