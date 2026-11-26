@@ -284,6 +284,12 @@ a {
     font-size: 10px;
 }
 
+.preview-error {
+    margin: 10px 0;
+    color: #ffd2cc;
+    font-size: 12px;
+}
+
 .features-section {
     background: var(--green-900);
     color: white;
@@ -391,11 +397,11 @@ a {
 }
 
 .expenses-card {
-    border: 1px solid #edf0e9;
+
     border-radius: 26px;
-    background: #fcfaf1;
+
     padding: 28px 32px 18px;
-    box-shadow: 0 24px 60px rgba(28, 62, 48, 0.10);
+
 }
 
 .expenses-heading {
@@ -442,8 +448,9 @@ a {
 .expense-bar {
     height: 9px;
     border-radius: 999px;
-    background: #e8eee8;
+    background: #ffffff;
     overflow: hidden;
+    border: 1px solid rgba(0, 0, 0, 0.08);
 }
 
 .expense-bar i {
@@ -527,7 +534,7 @@ a {
 .cta-card {
     min-height: 230px;
     border-radius: 28px;
-    background: #f8faf6;
+    background: #f9f2d8;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -547,32 +554,16 @@ a {
 }
 
 .button-dark {
-    background: #175e4d;
+    background: #184e2a;
     color: white;
 }
 
-.cta-location {
+.cta-logo {
+    display: block;
     width: 132px;
-    height: 132px;
-    border: 12px solid #e1e9df;
-    border-radius: 50%;
-    display: grid;
-    place-items: center;
-    color: #e1e9df;
-    font-family: Georgia, serif;
-    font-size: 68px;
-    font-weight: 800;
-    position: relative;
-}
-
-.cta-location::after {
-    content: "";
-    position: absolute;
-    width: 30px;
-    height: 12px;
-    border-radius: 50%;
-    background: #e1e9df;
-    bottom: -32px;
+    max-width: 22%;
+    height: auto;
+    object-fit: contain;
 }
 
 .site-footer {
@@ -756,7 +747,7 @@ a {
         padding: 36px 28px;
     }
 
-    .cta-location {
+    .cta-logo {
         display: none;
     }
 

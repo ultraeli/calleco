@@ -1,7 +1,94 @@
 <?php
 $baseUrl = '/calleco';
 session_start();
+date_default_timezone_set('Asia/Manila');
 require_once __DIR__ . '/admin/navigation.php';
+require_once __DIR__ . '/admin/db.php';
+
+function landing_period_stats(mysqli $conn, string $from, string $to): array
+{
+    $salesQuery = $conn->prepare(
+        "SELECT COALESCE(SUM(total_amount), 0) AS revenue, COUNT(*) AS orders
+         FROM sales
+         WHERE status = 'completed' AND sale_date >= ? AND sale_date < ?"
+    );
+    if (!$salesQuery) {
+        throw new RuntimeException('Unable to prepare sales summary.');
+    }
+
+    $salesQuery->bind_param('ss', $from, $to);
+    $salesQuery->execute();
+    $sales = $salesQuery->get_result()->fetch_assoc();
+    $salesQuery->close();
+
+    $profitQuery = $conn->prepare(
+        "SELECT COALESCE(SUM(si.quantity * (si.unit_price - p.cost_price)), 0) AS profit
+         FROM sale_items si
+         INNER JOIN sales s ON s.sale_id = si.sale_id
+         INNER JOIN products p ON p.product_id = si.product_id
+         WHERE s.status = 'completed' AND s.sale_date >= ? AND s.sale_date < ?"
+    );
+    if (!$profitQuery) {
+        throw new RuntimeException('Unable to prepare profit summary.');
+    }
+
+    $profitQuery->bind_param('ss', $from, $to);
+    $profitQuery->execute();
+    $profit = $profitQuery->get_result()->fetch_assoc();
+    $profitQuery->close();
+
+    $revenue = (float) ($sales['revenue'] ?? 0);
+    $grossProfit = (float) ($profit['profit'] ?? 0);
+    return [
+        'revenue' => $revenue,
+        'orders' => (int) ($sales['orders'] ?? 0),
+        'profit' => $grossProfit,
+        'margin' => $revenue > 0 ? $grossProfit / $revenue * 100 : 0,
+    ];
+}
+
+function landing_delta(float $current, float $previous, bool $percentagePoints = false): string
+{
+    if ($previous == 0.0) {
+        return $current == 0.0 ? 'No previous data' : 'New this period';
+    }
+
+    $change = $percentagePoints
+        ? $current - $previous
+        : (($current - $previous) / abs($previous)) * 100;
+    $arrow = $change >= 0 ? '▲' : '▼';
+    $value = number_format(abs($change), 1) . ($percentagePoints ? ' pts' : '%');
+    return $arrow . ' ' . $value . ' vs previous 30 days';
+}
+
+$today = date('Y-m-d');
+$currentFrom = date('Y-m-d', strtotime('-29 days', strtotime($today)));
+$currentTo = date('Y-m-d', strtotime('+1 day', strtotime($today)));
+$previousFrom = date('Y-m-d', strtotime('-59 days', strtotime($today)));
+$previousTo = $currentFrom;
+$currentStats = null;
+$previousStats = null;
+$previewError = '';
+
+if ($conn->connect_error) {
+    $previewError = 'Live sales data is currently unavailable.';
+} else {
+    try {
+        $conn->set_charset('utf8mb4');
+        $currentStats = landing_period_stats($conn, $currentFrom . ' 00:00:00', $currentTo . ' 00:00:00');
+        $previousStats = landing_period_stats($conn, $previousFrom . ' 00:00:00', $previousTo . ' 00:00:00');
+    } catch (Throwable $exception) {
+        $currentStats = null;
+        $previousStats = null;
+        $previewError = 'Live sales data is currently unavailable.';
+    } finally {
+        $conn->close();
+    }
+}
+
+$formatLandingMoney = static function (float $amount): string {
+    return '₱' . number_format($amount, 2);
+};
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -34,9 +121,9 @@ require_once __DIR__ . '/admin/navigation.php';
                         <p>Embrace our budget-friendly beverages.</p>
                     </div>
                     <div class="profit-card">
-                        <small>NET PROFIT · 30 DAYS</small>
-                        <strong>₱10,368.05</strong>
-                        <span>↗ Above break-even</span>
+                        <small>GROSS PROFIT · 30 DAYS</small>
+                        <strong><?= $currentStats !== null ? htmlspecialchars($formatLandingMoney($currentStats['profit']), ENT_QUOTES, 'UTF-8') : 'Unavailable' ?></strong>
+                        <span><?= $currentStats !== null ? htmlspecialchars(landing_delta($currentStats['profit'], $previousStats['profit']), ENT_QUOTES, 'UTF-8') : 'Live sales data unavailable' ?></span>
                     </div>
                 </div>
             </div>
@@ -48,33 +135,35 @@ require_once __DIR__ . '/admin/navigation.php';
                     <div class="preview-heading">
                         <div>
                             <p class="eyebrow">A LOOK AT THE DASHBOARD</p>
-                            <h2>Good to see you. Here's your month.</h2>
+                            <h2>Here's how the last 30 days look.</h2>
                         </div>
-                        <span class="range-chip">Last 30 days</span>
+                        <span class="range-chip"><?= date('M j', strtotime($currentFrom)) ?>–<?= date('M j, Y', strtotime($today)) ?></span>
                     </div>
+                    <?php if ($previewError !== ''): ?>
+                        <p class="preview-error" role="status"><?= htmlspecialchars($previewError, ENT_QUOTES, 'UTF-8') ?></p>
+                    <?php endif; ?>
                     <div class="metric-grid">
                         <article class="metric-card">
                             <p>Total revenue</p>
-                            <strong>₱94,299.00</strong>
-                            <small>▲ 12.6% vs previous period</small>
+                            <strong><?= $currentStats !== null ? htmlspecialchars($formatLandingMoney($currentStats['revenue']), ENT_QUOTES, 'UTF-8') : 'Unavailable' ?></strong>
+                            <small><?= $currentStats !== null ? htmlspecialchars(landing_delta($currentStats['revenue'], $previousStats['revenue']), ENT_QUOTES, 'UTF-8') : 'Live sales data unavailable' ?></small>
                         </article>
                         <article class="metric-card">
                             <p>Orders</p>
-                            <strong>273</strong>
-                            <small>▲ 10.8% vs previous period</small>
+                            <strong><?= $currentStats !== null ? number_format($currentStats['orders']) : 'Unavailable' ?></strong>
+                            <small><?= $currentStats !== null ? htmlspecialchars(landing_delta((float) $currentStats['orders'], (float) $previousStats['orders']), ENT_QUOTES, 'UTF-8') : 'Live sales data unavailable' ?></small>
                         </article>
                         <article class="metric-card">
                             <p>Gross profit</p>
-                            <strong>₱48,616.00</strong>
-                            <small>▲ 12.3% vs previous period</small>
+                            <strong><?= $currentStats !== null ? htmlspecialchars($formatLandingMoney($currentStats['profit']), ENT_QUOTES, 'UTF-8') : 'Unavailable' ?></strong>
+                            <small><?= $currentStats !== null ? htmlspecialchars(landing_delta($currentStats['profit'], $previousStats['profit']), ENT_QUOTES, 'UTF-8') : 'Live sales data unavailable' ?></small>
                         </article>
                         <article class="metric-card">
                             <p>Profit margin</p>
-                            <strong>51.6%</strong>
-                            <small>▲ 0.1 pts vs previous period</small>
+                            <strong><?= $currentStats !== null ? number_format($currentStats['margin'], 1) . '%' : 'Unavailable' ?></strong>
+                            <small><?= $currentStats !== null ? htmlspecialchars(landing_delta($currentStats['margin'], $previousStats['margin'], true), ENT_QUOTES, 'UTF-8') : 'Live sales data unavailable' ?></small>
                         </article>
                     </div>
-                    <p class="sample-note">Sample figures for illustration</p>
                 </div>
             </div>
         </section>
@@ -138,7 +227,7 @@ require_once __DIR__ . '/admin/navigation.php';
                 <div class="expenses-card">
                     <div class="expenses-heading">
                         <h3>Expenses by category</h3>
-                        <span aria-hidden="true">▤</span>
+        
                     </div>
                     <div class="expense-row">
                         <div><strong>Wages</strong><small>46.4% of expenses</small></div>
@@ -185,9 +274,9 @@ require_once __DIR__ . '/admin/navigation.php';
                     <div>
                         <h2>Ready for today's shift?</h2>
                         <p>Sign in with your staff account to open the register, update stock or check the numbers.</p>
-                        <a class="button button-dark" href="<?= $baseUrl ?>/admin/login.php"><span aria-hidden="true">▣</span> Staff sign in</a>
+                        <a class="button button-dark" href="<?= $baseUrl ?>/admin/login.php"> Staff sign in</a>
                     </div>
-                    <span class="cta-location" aria-label="CALLE Co. location">C</span>
+                    <img class="cta-logo" src="<?= $baseUrl ?>/admin/calleco-logo.png" alt="CALLE Co. logo">
                 </div>
             </div>
         </section>
