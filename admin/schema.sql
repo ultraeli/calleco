@@ -39,3 +39,10 @@ CREATE TABLE IF NOT EXISTS sale_items (
 -- Registration fields for existing installations:
 -- ALTER TABLE users ADD COLUMN email VARCHAR(254) NULL AFTER password;
 -- ALTER TABLE users ADD COLUMN birthday DATE NULL AFTER email;
+
+-- Before enforcing registration uniqueness, resolve any existing duplicate usernames or emails.
+-- ALTER TABLE users MODIFY email VARCHAR(254) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL;
+-- ALTER TABLE users ADD UNIQUE KEY users_email_unique (email);
+-- ALTER TABLE users ADD UNIQUE KEY users_username_unique (username);
+-- Password hashes may grow when PHP changes its default hashing algorithm.
+-- ALTER TABLE users MODIFY password VARCHAR(255) NOT NULL;

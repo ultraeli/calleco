@@ -29,6 +29,9 @@ body {
     border: 1px solid #f9f2d87e;
 }
 
+p {
+    color:#f9f2d8;
+}
 h1 {
     margin: 0 0 .5rem;
     font-size: 1.8rem;
