@@ -977,7 +977,7 @@ $prevLabel = date('M j', strtotime($prevFrom)) . ' – ' . date('M j, Y', strtot
                     <div class="chart-box"><canvas id="meChart"></canvas></div>
                     <p class="note-line" style="margin-top:.8rem;">Popular = sells at least 70% of the average item. Profitable = profit per unit at or above the menu average.</p>
                 </section>
-                <section class="panel"><h3>WHAT EACH GROUP MEANS</h3>
+                <section class="panel"><h3>LEGEND</h3>
                     <?php
                     $meInfo = [
                         'Star'      => 'Popular and profitable. Keep and promote.',
